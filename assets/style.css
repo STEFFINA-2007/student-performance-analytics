@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root { --navy:#14213d; --blue:#4361ee; --purple:#7b5cd6; --muted:#64748b; --line:#e6e9f2;
+        --shadow:0 4px 18px rgba(20,33,61,.07); }
+
+.stApp { background:#f5f6fb; }
+.stApp, .stApp p, .stApp h1, .stApp h3, .stApp h4, .stApp label, .stApp button {
+  font-family:'Plus Jakarta Sans', system-ui, sans-serif; }
+.block-container { padding-top:3.2rem; max-width:1280px; }
+[data-testid="stHeader"] { background:transparent; }
+
+/* Sidebar */
+[data-testid="stSidebar"] { background:var(--navy); }
+.brand { display:flex; gap:12px; align-items:center; margin-bottom:18px; }
+.brand .logo { width:44px; height:44px; border-radius:12px; display:grid; place-items:center;
+  font-weight:800; color:#fff; background:linear-gradient(135deg,var(--blue),var(--purple)); }
+.brand b { display:block; color:#fff; font-size:1.15rem; }
+.brand span { display:block; color:#aab4d4; font-size:.72rem; }
+[data-testid="stSidebar"] [role="radiogroup"] { gap:4px; width:100%; }
+[data-testid="stSidebar"] [role="radiogroup"] label { width:100%; padding:10px 14px; border-radius:10px; margin:0; }
+/* hide the radio circle (first box inside the option) */
+[data-testid="stSidebar"] [role="radiogroup"] label > div > div:first-child:not([data-testid="stMarkdownContainer"]) { display:none; }
+[data-testid="stSidebar"] [role="radiogroup"] label p { color:#cdd5ee; font-weight:600; }
+[data-testid="stSidebar"] [role="radiogroup"] label:hover { background:rgba(255,255,255,.08); }
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+  background:linear-gradient(90deg,var(--blue),var(--purple)); }
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) p { color:#fff; }
+[data-testid="stSidebar"] [role="radiogroup"] label:focus-within { outline:2px solid #fff; }
+[data-testid="stSidebar"] button, [data-testid="stSidebar"] [data-testid="stIconMaterial"] { color:#cdd5ee; }
+.source { margin-top:22px; padding:12px 14px; border:1px solid rgba(255,255,255,.14);
+  border-radius:12px; color:#aab4d4; font-size:.75rem; overflow-wrap:anywhere; }
+.source b { display:block; color:#fff; font-size:.85rem; }
+
+/* Header, KPI cards, content cards */
+.page-header h1 { color:var(--navy); font-size:1.9rem; font-weight:800; margin:0; padding:0; }
+.page-header p { color:var(--muted); margin:2px 0 14px; }
+.kpi-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin-bottom:8px; }
+.kpi { background:#fff; border:1px solid var(--line); border-top:4px solid var(--blue);
+  border-radius:16px; padding:16px 18px; box-shadow:var(--shadow); }
+.kpi:nth-child(even) { border-top-color:var(--purple); }
+.kpi span { display:block; color:var(--muted); font-size:.82rem; font-weight:600; }
+.kpi strong { display:block; color:var(--navy); font-size:1.9rem; font-weight:800; line-height:1.3; }
+.kpi small { color:var(--muted); font-size:.72rem; }
+[class*="st-key-card_"] { background:#fff; border:1px solid var(--line); border-radius:16px;
+  padding:18px 20px; box-shadow:var(--shadow); }
+.stApp h3.card-title { color:var(--navy); font-size:1.05rem !important; font-weight:700; margin:0; padding:0; }
+.insight-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-bottom:8px; }
+.insight { background:#fff; border:1px solid var(--line); border-left:4px solid var(--purple);
+  border-radius:12px; padding:14px 18px; box-shadow:var(--shadow); }
+.insight h4 { color:var(--navy); font-size:.92rem; margin:0; padding:0; }
+.insight p { color:#475569; margin:6px 0 0; font-size:.88rem; }
+
+/* Smaller screens */
+@media (max-width:900px) { .kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .insight-grid { grid-template-columns:1fr; } }
+@media (max-width:480px) { .kpi-grid { grid-template-columns:1fr; } }
+
+/* Full-width navigation pills and breathing room under card titles */
+[data-testid="stSidebar"] [data-testid="stElementContainer"]:has([role="radiogroup"]),
+[data-testid="stSidebar"] [data-testid="stRadio"],
+[data-testid="stSidebar"] [role="radiogroup"],
+[data-testid="stSidebar"] [role="radiogroup"] > * { width:100% !important; }
+.stApp h3.card-title { margin-bottom:8px; }
